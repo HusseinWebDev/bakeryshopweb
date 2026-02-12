@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artisan Pastry Bakery - Handcrafted pastries and desserts made fresh daily with the finest ingredients">
+    <title>La Belle Patisserie - Artisan Pastry Bakery</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Inline Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4a4a4a;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #6B4423;
+            font-weight: 700;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #4a4a4a;
+            font-weight: 400;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #D4A574;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #6B4423;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #F4E4E8 0%, #E8DCC8 100%);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            padding: 3rem 1rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #6B4423;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #5a5a5a;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #6B4423;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(107, 68, 35, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #543318;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 68, 35, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #6B4423;
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background-color: #D4A574;
+            margin: 0 auto 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about {
+            padding: 6rem 0;
+            background-color: #FFF8F0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #4a4a4a;
+            font-size: 1.05rem;
+        }
+
+        .about-lead {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #6B4423;
+        }
+
+        .about-image .image-placeholder {
+            background: linear-gradient(135deg, #E8DCC8 0%, #F4E4E8 100%);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image .image-placeholder p {
+            font-size: 8rem;
+            margin: 0;
+        }
+
+        .pastries {
+            padding: 6rem 0;
+            background-color: #ffffff;
+        }
+
+        .pastries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .pastry-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .pastry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .pastry-image {
+            background: linear-gradient(135deg, #F4E4E8 0%, #E8DCC8 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pastry-image .image-placeholder {
+            font-size: 5rem;
+            background: none;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .pastry-content {
+            padding: 1.5rem;
+        }
+
+        .pastry-name {
+            font-size: 1.4rem;
+            color: #6B4423;
+            margin-bottom: 0.8rem;
+        }
+
+        .pastry-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .pastry-price {
+            font-size: 1.3rem;
+            color: #D4A574;
+            font-weight: 700;
+        }
+
+        .specials {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #FFF8F0 0%, #F4E4E8 100%);
+        }
+
+        .specials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .special-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .special-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #6B4423;
+            color: #ffffff;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .special-title {
+            font-size: 1.6rem;
+            color: #6B4423;
+            margin-bottom: 1rem;
+        }
+
+        .special-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .special-price {
+            font-size: 1.5rem;
+            color: #D4A574;
+            font-weight: 700;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+        }
+
+        .contact {
+            padding: 6rem 0;
+            background-color: #ffffff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 2rem;
+            background-color: #FFF8F0;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background-color: #F4E4E8;
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            color: #6B4423;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-note {
+            font-size: 0.9rem;
+            color: #999;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            background-color: #6B4423;
+            color: #ffffff;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #F4E4E8;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+        }
+
+        .footer-tagline {
+            color: #E8DCC8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .footer-links a {
+            color: #E8DCC8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            color: #E8DCC8;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-bottom p {
+            color: #E8DCC8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image .image-placeholder {
+                padding: 3rem;
+            }
+
+            .about-image .image-placeholder p {
+                font-size: 5rem;
+            }
+
+            .pastries-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .specials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+
+            .nav-list {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about, .pastries, .specials, .contact {
+                padding: 4rem 0;
+            }
+
+            .section-header {
+                margin-bottom: 3rem;
+            }
+
+            .pastry-card,
+            .special-card,
+            .contact-card {
+                padding: 1.5rem;
+            }
+
+            .footer {
+                padding: 2rem 0 1rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1300px;
+            }
+
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>La Belle Pâtisserie</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#pastries" class="nav-link">Our Pastries</a></li>
+                        <li><a href="#specials" class="nav-link">Specials</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Handcrafted with Love</h2>
+                <p class="hero-subtitle">Experience the art of French pastry making with our daily selection of artisan desserts, crafted from the finest ingredients</p>
+                <a href="#pastries" class="btn btn-primary">Explore Our Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Story</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-lead">Welcome to La Belle Pâtisserie, where tradition meets innovation in every bite.</p>
+                    <p>Founded in 2015 by pastry chef Marie Laurent, our bakery has been serving the community with authentic French pastries and contemporary creations. With over 20 years of experience training in Paris and Lyon, Marie brings the essence of French baking to your neighborhood.</p>
+                    <p>Every morning before sunrise, our team begins the meticulous process of creating each pastry from scratch. We use only premium butter, organic flour, free-range eggs, and seasonal fruits to ensure that every croissant, tart, and éclair meets our exacting standards.</p>
+                    <p>Our philosophy is simple: quality over quantity, tradition over trends, and flavor above all. When you step into our bakery, you're not just buying a pastry – you're experiencing a piece of culinary art.</p>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <p>🥐</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Pastries Section -->
+    <section id="pastries" class="pastries">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Pastries</h2>
+                <div class="divider"></div>
+                <p class="section-description">Each pastry is made fresh daily using traditional French techniques and the finest ingredients</p>
+            </div>
+            <div class="pastries-grid">
+
+                <!-- Pastry Item 1 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🥐</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Classic Butter Croissant</h3>
+                        <p class="pastry-description">Flaky, golden layers of buttery perfection. Made with French Isigny butter and baked to order each morning.</p>
+                        <p class="pastry-price">$4.50</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 2 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🍰</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Raspberry Tart</h3>
+                        <p class="pastry-description">Buttery almond cream topped with fresh raspberries and apricot glaze on a crisp pâte sucrée shell.</p>
+                        <p class="pastry-price">$6.25</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 3 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🍩</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Chocolate Éclair</h3>
+                        <p class="pastry-description">Light choux pastry filled with rich vanilla cream and topped with glossy dark chocolate ganache.</p>
+                        <p class="pastry-price">$5.75</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 4 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🧁</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Lemon Meringue Tart</h3>
+                        <p class="pastry-description">Tangy lemon curd with torched Italian meringue in a sweet shortcrust. A perfect balance of sweet and tart.</p>
+                        <p class="pastry-price">$6.50</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 5 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🥮</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Almond Financier</h3>
+                        <p class="pastry-description">Moist and nutty French cake made with brown butter and ground almonds. Delicate yet deeply flavorful.</p>
+                        <p class="pastry-price">$4.25</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 6 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🍓</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Strawberry Mille-Feuille</h3>
+                        <p class="pastry-description">Layers of crispy puff pastry with vanilla diplomat cream and fresh strawberries. A French classic.</p>
+                        <p class="pastry-price">$7.50</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 7 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🍪</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Pistachio Macaron</h3>
+                        <p class="pastry-description">Delicate almond meringue cookies with smooth pistachio buttercream. Light, airy, and perfectly sweet.</p>
+                        <p class="pastry-price">$3.50 each</p>
+                    </div>
+                </div>
+
+                <!-- Pastry Item 8 -->
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <div class="image-placeholder">🎂</div>
+                    </div>
+                    <div class="pastry-content">
+                        <h3 class="pastry-name">Opera Cake</h3>
+                        <p class="pastry-description">Layers of coffee-soaked almond sponge, coffee buttercream, and chocolate ganache. An elegant French masterpiece.</p>
+                        <p class="pastry-price">$8.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="specials" class="specials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">This Week's Specials</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="specials-grid">
+
+                <div class="special-card">
+                    <div class="special-badge">Weekend Special</div>
+                    <h3 class="special-title">Sunday Brunch Box</h3>
+                    <p class="special-description">Four croissants, four pain au chocolat, and a selection of four seasonal fruit danish. Perfect for family gatherings.</p>
+                    <p class="special-price">$32.00 <span class="original-price">$38.00</span></p>
+                </div>
+
+                <div class="special-card">
+                    <div class="special-badge">Limited Edition</div>
+                    <h3 class="special-title">Cherry Blossom Tart</h3>
+                    <p class="special-description">Spring-inspired tart with sakura cream, white chocolate, and fresh cherries. Available only this month!</p>
+                    <p class="special-price">$7.50</p>
+                </div>
+
+                <div class="special-card">
+                    <div class="special-badge">Loyalty Reward</div>
+                    <h3 class="special-title">Buy 5, Get 1 Free</h3>
+                    <p class="special-description">Purchase any five pastries and receive a sixth pastry of equal or lesser value absolutely free. Valid all month.</p>
+                    <p class="special-price">In-Store Only</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Visit Us</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>127 Pastry Lane<br>Sweet Valley, CA 94102<br>United States</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>+1 (555) 123-4567</p>
+                    <p class="contact-note">Call ahead for special orders</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>hello@labellepatisserie.com</p>
+                    <p class="contact-note">We reply within 24 hours</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Opening Hours</h3>
+                    <p><strong>Tuesday - Friday:</strong> 7:00 AM - 6:00 PM<br>
+                       <strong>Saturday - Sunday:</strong> 8:00 AM - 5:00 PM<br>
+                       <strong>Monday:</strong> Closed</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-logo">La Belle Pâtisserie</h3>
+                    <p class="footer-tagline">Handcrafted pastries with love since 2015</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#pastries">Menu</a></li>
+                        <li><a href="#specials">Specials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Pinterest</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 La Belle Pâtisserie. All rights reserved. Crafted with passion and precision.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
